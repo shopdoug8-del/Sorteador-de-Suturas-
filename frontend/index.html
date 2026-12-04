@@ -1,42 +1,130 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#fff4d8" />
-  <title>Sorteador de Suturas</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <main class="app">
-    <header class="header">
-      <p class="eyebrow">Sorteador veterinário</p>
-      <h1>Qual sutura será?</h1>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fff4d8" />
+    <meta
+      name="description"
+      content="Sorteador didático de técnicas de sutura veterinária."
+    />
+    <title>Sorteador de Suturas Veterinárias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <p class="eyebrow">Ferramenta de estudo veterinário</p>
+        <h1>Sorteador de <span>Suturas</span></h1>
+        <p class="subtitle">
+          Pratique, revise e descubra qual técnica será sorteada.
+        </p>
+      </header>
 
-    <section class="stage" aria-label="Dado de suturas">
-      <div class="spark spark-one">✦</div>
-      <div class="spark spark-two">✦</div>
+      <section class="main-panel" aria-label="Sorteador de técnicas">
+        <div class="stage" aria-label="Dado com dez técnicas de sutura">
+          <div class="spark spark-one" aria-hidden="true">✦</div>
+          <div class="spark spark-two" aria-hidden="true">✦</div>
 
-      <button class="die" id="die" type="button" aria-label="Girar dado de suturas">
-        <span class="shine"></span>
-        <span class="face-list" id="faceList" aria-hidden="true"></span>
-        <span class="die-center" aria-hidden="true"></span>
-      </button>
+          <button
+            class="die"
+            id="die"
+            type="button"
+            aria-label="Girar o dado e sortear uma técnica"
+          >
+            <span class="shine" aria-hidden="true"></span>
+            <span class="face-list" id="faceList" aria-hidden="true"></span>
+            <span class="die-center" aria-hidden="true"><span>SV</span></span>
+          </button>
+          <div class="pointer" aria-hidden="true"></div>
+        </div>
 
-      <div class="pointer" aria-hidden="true"></div>
-    </section>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <p class="result-label">Técnica sorteada</p>
+          <h2 id="resultName">Pronto para sortear?</h2>
+          <p class="result-hint" id="resultHint">
+            Clique no dado ou no botão abaixo.
+          </p>
+        </div>
 
-    <section class="result" aria-live="polite" aria-atomic="true">
-      <p class="result-label">Técnica sorteada</p>
-      <h2 id="resultName">Clique no dado</h2>
-    </section>
+        <button class="roll-button" id="rollButton" type="button">
+          <span aria-hidden="true">↻</span> Girar dado
+        </button>
+        <p class="helper-text">Cada sorteio tem a mesma chance de acontecer.</p>
+      </section>
 
-    <button class="roll-button" id="rollButton" type="button">
-      Girar dado
-    </button>
-  </main>
+      <section class="dashboard" aria-label="Resumo dos sorteios">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">◷</span>
+          <div>
+            <p class="stat-label">Sorteios realizados</p>
+            <strong id="totalRolls">0</strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true">✧</span>
+          <div>
+            <p class="stat-label">Técnicas disponíveis</p>
+            <strong id="techniqueCount">10</strong>
+          </div>
+        </article>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <section class="lower-grid">
+        <article class="content-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Sua atividade</p>
+              <h2>Últimos sorteios</h2>
+            </div>
+            <button
+              class="text-button"
+              id="clearHistory"
+              type="button"
+              disabled
+            >
+              Limpar
+            </button>
+          </div>
+          <p class="empty-state" id="emptyHistory">
+            Seus sorteios aparecerão aqui.
+          </p>
+          <ol
+            class="history-list"
+            id="historyList"
+            aria-label="Histórico de sorteios"
+          ></ol>
+        </article>
+
+        <article class="content-card techniques-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Painel de estudo</p>
+              <h2>Técnicas cadastradas</h2>
+            </div>
+          </div>
+          <ul class="technique-list" id="techniqueStats"></ul>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <p>Feito para apoiar seus estudos em medicina veterinária.</p>
+        <p class="disclaimer">
+          Material didático: a escolha da técnica em um procedimento deve
+          considerar avaliação profissional e indicação clínica.
+        </p>
+      </footer>
+    </main>
+  </body>
 </html>
